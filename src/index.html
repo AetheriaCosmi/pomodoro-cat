@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<title>番茄猫 Pomodoro Cat</title>
+
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#ff6b8a" />
+
+<!-- iOS PWA -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="番茄猫" />
+<link rel="apple-touch-icon" href="icons/icon-180.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="titlebar">
+      <div class="drag-area">🐾 番茄猫</div>
+      <div class="window-buttons">
+        <button id="settingsBtn" class="win-btn" title="设置">⚙</button>
+        <button id="pinBtn" class="win-btn" title="置顶">📌</button>
+        <button id="minBtn" class="win-btn" title="最小化">—</button>
+        <button id="closeBtn" class="win-btn close" title="关闭">×</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="mode-label" id="modeLabel">专注时间</div>
+
+      <div class="cat-stage">
+        <div class="ground"></div>
+
+        <!-- 小猫咪 SVG -->
+        <svg class="cat" id="cat" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- 尾巴 -->
+          <path class="tail" d="M155 140 Q185 115 170 85 Q160 70 145 80"
+                fill="#f4a261" stroke="#8b5a2b" stroke-width="3"
+                stroke-linecap="round" fill-opacity="1"/>
+          <!-- 身体 -->
+          <ellipse class="body" cx="100" cy="135" rx="48" ry="40" fill="#f4a261" stroke="#8b5a2b" stroke-width="3"/>
+          <!-- 肚子 -->
+          <ellipse cx="100" cy="145" rx="30" ry="25" fill="#ffe8d6"/>
+          <!-- 前爪 -->
+          <ellipse cx="82" cy="170" rx="10" ry="7" fill="#ffe8d6" stroke="#8b5a2b" stroke-width="2"/>
+          <ellipse cx="118" cy="170" rx="10" ry="7" fill="#ffe8d6" stroke="#8b5a2b" stroke-width="2"/>
+
+          <!-- 头 -->
+          <g class="head" id="head">
+            <!-- 耳朵 -->
+            <polygon points="65,55 78,30 90,55" fill="#f4a261" stroke="#8b5a2b" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="110,55 122,30 135,55" fill="#f4a261" stroke="#8b5a2b" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="72,48 78,38 84,48" fill="#ff9aa2"/>
+            <polygon points="116,48 122,38 128,48" fill="#ff9aa2"/>
+
+            <!-- 头部 -->
+            <ellipse cx="100" cy="78" rx="42" ry="36" fill="#f4a261" stroke="#8b5a2b" stroke-width="3"/>
+
+            <!-- 腮红 -->
+            <ellipse cx="72" cy="88" rx="7" ry="4" fill="#ff9aa2" opacity="0.7"/>
+            <ellipse cx="128" cy="88" rx="7" ry="4" fill="#ff9aa2" opacity="0.7"/>
+
+            <!-- 眼睛 -->
+            <g id="eyes">
+              <ellipse class="eye left-eye" cx="85" cy="75" rx="5" ry="7" fill="#2d2d2d"/>
+              <ellipse class="eye right-eye" cx="115" cy="75" rx="5" ry="7" fill="#2d2d2d"/>
+              <circle cx="86.5" cy="73" r="1.5" fill="white"/>
+              <circle cx="116.5" cy="73" r="1.5" fill="white"/>
+            </g>
+
+            <!-- 鼻子 + 嘴 -->
+            <path d="M97 88 L103 88 L100 92 Z" fill="#ff6b8a"/>
+            <path id="mouth" d="M100 92 Q95 98 90 95 M100 92 Q105 98 110 95"
+                  stroke="#5a3a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+            <!-- 胡须 -->
+            <line x1="60" y1="90" x2="78" y2="90" stroke="#8b5a2b" stroke-width="1.5"/>
+            <line x1="60" y1="95" x2="78" y2="93" stroke="#8b5a2b" stroke-width="1.5"/>
+            <line x1="122" y1="90" x2="140" y2="90" stroke="#8b5a2b" stroke-width="1.5"/>
+            <line x1="122" y1="93" x2="140" y2="95" stroke="#8b5a2b" stroke-width="1.5"/>
+          </g>
+
+          <!-- ZZZ 休息时显示 -->
+          <g id="zzz" class="zzz hidden">
+            <text x="140" y="40" fill="#7aa9d6" font-size="18" font-weight="bold">z</text>
+            <text x="152" y="28" fill="#7aa9d6" font-size="22" font-weight="bold">Z</text>
+            <text x="168" y="14" fill="#7aa9d6" font-size="26" font-weight="bold">Z</text>
+          </g>
+        </svg>
+
+        <!-- 装饰小番茄 -->
+        <div class="tomato deco-tomato">🍅</div>
+      </div>
+
+      <div class="timer">
+        <span id="time">25:00</span>
+      </div>
+
+      <div class="progress-ring">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#ffe8d6" stroke-width="6"/>
+          <circle id="progressCircle" cx="50" cy="50" r="45" fill="none"
+                  stroke="#ff6b8a" stroke-width="6"
+                  stroke-dasharray="282.74" stroke-dashoffset="0"
+                  stroke-linecap="round" transform="rotate(-90 50 50)"/>
+        </svg>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="btn primary">开始</button>
+        <button id="resetBtn" class="btn">重置</button>
+      </div>
+
+      <div class="stats">
+        已完成番茄 <span id="count">0</span> 🍅
+      </div>
+
+      <!-- 设置面板 -->
+      <div class="settings-panel hidden" id="settingsPanel">
+        <div class="settings-header">
+          <span>⚙ 时间设置</span>
+          <button class="close-settings" id="closeSettingsBtn">×</button>
+        </div>
+        <div class="settings-row">
+          <label>工作时长</label>
+          <div class="stepper">
+            <button class="step-btn" data-step="work" data-delta="-1">−</button>
+            <input type="number" id="workInput" min="1" max="120" value="25" />
+            <button class="step-btn" data-step="work" data-delta="1">+</button>
+            <span class="unit">分钟</span>
+          </div>
+        </div>
+        <div class="settings-row">
+          <label>休息时长</label>
+          <div class="stepper">
+            <button class="step-btn" data-step="break" data-delta="-1">−</button>
+            <input type="number" id="breakInput" min="1" max="60" value="5" />
+            <button class="step-btn" data-step="break" data-delta="1">+</button>
+            <span class="unit">分钟</span>
+          </div>
+        </div>
+        <div class="settings-presets">
+          <button class="preset" data-work="25" data-break="5">经典 25/5</button>
+          <button class="preset" data-work="50" data-break="10">长 50/10</button>
+          <button class="preset" data-work="15" data-break="3">短 15/3</button>
+        </div>
+        <button class="btn primary save-btn" id="saveSettingsBtn">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch((e) => console.warn('SW failed', e));
+      });
+    }
+  </script>
+</body>
+</html>

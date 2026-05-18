@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- 背景圆 -->
+  <circle cx="128" cy="128" r="124" fill="#ffd6e0"/>
+  <circle cx="128" cy="128" r="118" fill="#ffe5d4"/>
+
+  <!-- 耳朵外 -->
+  <polygon points="62,80 88,30 110,80" fill="#f4a261" stroke="#8b5a2b" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="146,80 168,30 194,80" fill="#f4a261" stroke="#8b5a2b" stroke-width="5" stroke-linejoin="round"/>
+  <!-- 耳朵内 -->
+  <polygon points="78,72 88,46 100,72" fill="#ff9aa2"/>
+  <polygon points="156,72 168,46 178,72" fill="#ff9aa2"/>
+
+  <!-- 头部 -->
+  <ellipse cx="128" cy="138" rx="92" ry="80" fill="#f4a261" stroke="#8b5a2b" stroke-width="5"/>
+
+  <!-- 腮红 -->
+  <ellipse cx="76" cy="158" rx="16" ry="9" fill="#ff7a92" opacity="0.75"/>
+  <ellipse cx="180" cy="158" rx="16" ry="9" fill="#ff7a92" opacity="0.75"/>
+
+  <!-- 眼睛 -->
+  <ellipse cx="98" cy="132" rx="10" ry="14" fill="#2d2d2d"/>
+  <ellipse cx="158" cy="132" rx="10" ry="14" fill="#2d2d2d"/>
+  <!-- 高光 -->
+  <circle cx="101" cy="126" r="3.5" fill="white"/>
+  <circle cx="161" cy="126" r="3.5" fill="white"/>
+
+  <!-- 鼻子 -->
+  <path d="M122 158 L134 158 L128 168 Z" fill="#ff6b8a"/>
+
+  <!-- 嘴 -->
+  <path d="M128 168 Q118 180 108 174 M128 168 Q138 180 148 174"
+        stroke="#5a3a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+  <!-- 胡须 -->
+  <line x1="48" y1="155" x2="84" y2="158" stroke="#8b5a2b" stroke-width="3" stroke-linecap="round"/>
+  <line x1="48" y1="170" x2="84" y2="166" stroke="#8b5a2b" stroke-width="3" stroke-linecap="round"/>
+  <line x1="172" y1="158" x2="208" y2="155" stroke="#8b5a2b" stroke-width="3" stroke-linecap="round"/>
+  <line x1="172" y1="166" x2="208" y2="170" stroke="#8b5a2b" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- 小番茄装饰 -->
+  <circle cx="208" cy="92" r="22" fill="#ff5a5a" stroke="#b73838" stroke-width="3"/>
+  <path d="M198 78 Q208 70 218 78" stroke="#3a8a3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="200" cy="86" rx="4" ry="2.5" fill="#ff9a9a" opacity="0.8"/>
+</svg>
